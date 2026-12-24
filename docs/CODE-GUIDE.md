@@ -18,7 +18,7 @@ Classes described as "pure logic" or "pure text" touch no game, network or file 
 
 **`ModScanner.cs`** reads files as data. DLLs are opened with Mono.Cecil, a library reader; everything else is only hashed. Nothing here loads or runs another mod's code.
 
-- **Author labels** are read from the DLL: `[assembly: AssemblyMetadata("NotchScope", "RequiresAll")]` and `NotchCompatibleFrom`. They are a standard .NET attribute, so a mod carries them without depending on NOTCH.
+- **Author labels** are read from the DLL: `[assembly: AssemblyMetadata("NotchScope", "RequiresAll")]` and `NotchCompatibleFrom`. They are a standard .NET attribute, so a mod carries them without depending on NOTCH. NOTCH carries the second label itself (at the top of `Plugin.cs`), so a 0.90.1 server accepts players on 0.90.0.
 - **Blueprinter content** is usually one plugin DLL with the `.nobp` bundle packed inside as a resource, with no loose `.nobp` file and no declared dependency on Blueprinter. NOTCH reads only the resource's name.
 
 **`ModEntry.cs`** is one mod as the scanner found it. **`WireMod.cs`** is the smaller form sent over the network.
@@ -112,7 +112,7 @@ Chat commands all need the Admin level, so the game hides them from everyone els
 
 ## The admin menu
 
-**`Panel/PanelWindow.cs`** is the window an admin opens with `/notch-menu`, drawn with Unity's immediate-mode UI like the join notice. It has four tabs: Mods, Server, Admins and Player bans. On Mods and Server nothing changes until Apply. On Admins and Player bans each button acts at once, after a second click to confirm. The column titles sit in their own strip that follows the list's sideways scroll, so they stay over their columns.
+**`Panel/PanelWindow.cs`** is the window an admin opens with `/notch-menu`, drawn with Unity's immediate-mode UI like the join notice. It has four tabs: Mods, Server, Admins and Player bans. On Mods and Server nothing changes until Apply. On Admins and Player bans each button acts at once, after a second click to confirm. The column titles sit in their own strip that follows the list's sideways scroll, so they stay over their columns. Text that sits inside a one-line row beside a field or button uses a style that never wraps (`smallLine`, `badLine`; the consent window has its own `smallLine`): on Unity 6 a wrapping label sized to its own text can be drawn a few pixels wider than it was measured and break onto a second line the row has no room for. Wrapping styles are for text that has a line or the rest of a row to itself.
 
 **`Panel/PanelServer.cs`** builds what the menu shows and carries out the changes it sends back. The window only asks. Every request is checked again on the server (the sender must have the game's Admin level or be the host), because a message can be sent by any client, whatever its own menu shows. Mods, Server and Admins use NOTCH's own files and settings. Player bans use the game's own ban list and kick code, so a ban made there is an ordinary game ban that works without NOTCH.
 

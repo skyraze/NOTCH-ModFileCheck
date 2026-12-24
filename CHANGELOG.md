@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.90.1
+
+A small patch for Nuclear Option 0.35 "Cold Front". The Network Access Notice is unchanged, so nobody is asked
+again.
+
+- **Built for and tested on Nuclear Option 0.35.4**, which moved the game to Unity 6 and a newer version of its
+  networking library. No change to how NOTCH works was needed.
+- **A 0.90.1 server accepts players who are still on 0.90.0** as matching, under any policy. NOTCH uses its own
+  author label for this (`NotchCompatibleFrom`). A 0.90.1 player on a server still running 0.90.0 gets a notice
+  under the default policy and is refused under `RequireMatch`, so update the server first.
+- **Fixed:** in the menu's Server tab, the text beside the catalogue size limit could break onto a second line and
+  be cut off. Short texts that sit inside a row, there and in the Network Access Notice window, can no longer wrap.
+
 ## 0.90.0
 
 A much larger release than 0.12.0, hence the jump in number. NOTCH still checks every joining player's mods. It can

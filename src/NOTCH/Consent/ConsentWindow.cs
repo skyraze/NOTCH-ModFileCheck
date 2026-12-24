@@ -17,7 +17,7 @@ namespace NOTCH.Consent
         private static Vector2 scroll;
         private static GameObject menuSelection;            // the menu button the game had selected, given back on closing
         private static Texture2D backdrop, panel, lineTex;
-        private static GUIStyle body, added, removed, centered, heading, small, button, panelStyle, tick, warning;
+        private static GUIStyle body, added, removed, centered, heading, small, smallLine, button, panelStyle, tick, warning;
 
         internal static bool IsOpen => open;
 
@@ -81,6 +81,7 @@ namespace NOTCH.Consent
                 added = new GUIStyle(body); added.normal.textColor = new Color(0.45f, 0.95f, 0.50f);
                 removed = new GUIStyle(body); removed.normal.textColor = new Color(1f, 0.50f, 0.45f);
                 small = new GUIStyle(GUI.skin.label) { wordWrap = true, fontSize = 13, richText = false };
+                smallLine = new GUIStyle(small) { wordWrap = false };   // one line, never wraps inside a row
                 centered = new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 14 };
                 heading = new GUIStyle(centered) { fontSize = 19, fontStyle = FontStyle.Bold };
                 button = new GUIStyle(GUI.skin.button) { fontSize = 15 };
@@ -111,9 +112,9 @@ namespace NOTCH.Consent
             GUILayout.Label(appliesTo, centered);
             GUILayout.Space(4f);
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Agreement version " + Agreement.Current, small);
+            GUILayout.Label("Agreement version " + Agreement.Current, smallLine);
             GUILayout.FlexibleSpace();
-            if (changes == null) GUILayout.Label("First version", small);
+            if (changes == null) GUILayout.Label("First version", smallLine);
             else if (GUILayout.Button(changesOnly ? "Show the full notice" : "Show only what changed", button, GUILayout.Width(220f))) { changesOnly = !changesOnly; scroll = Vector2.zero; }
             GUILayout.EndHorizontal();
             GUILayout.Space(4f);

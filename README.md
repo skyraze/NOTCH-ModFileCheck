@@ -12,7 +12,7 @@ that runs NOTCH does two things for each joining player:
 
 Server managers get commands and an in-game menu for all of it, a basic admin list, and the game's player bans.
 
-> **Beta, version 0.90.0.** This release has the full feature set planned for 1.0. Everything described here works and
+> **Beta, version 0.90.1.** This release has the full feature set planned for 1.0. Everything described here works and
 > has been tested in game on a dedicated server, including with Blueprinter content. It has not yet been tested
 > with several players at once, or on a game that hosts for others. 1.0.0 will be this same code once it has been
 > proven in real use. See *Reporting a problem*.
@@ -59,7 +59,7 @@ It is an honor-system tool, not anti-cheat (see *Limits*).
 
 ## Installing
 
-Requires BepInEx 5. Tested with BepInEx 5.4.23.6 and Nuclear Option 0.34.6.
+Requires BepInEx 5. Tested with BepInEx 5.4.23.6 and Nuclear Option 0.35.4.
 
 1. Download `NOTCH.dll` from the [Releases](https://github.com/skyraze/NOTCH-ModFileCheck/releases) page and put it in
    `BepInEx/plugins/NOTCH/`: in the game folder for players, in the dedicated server folder
@@ -67,7 +67,17 @@ Requires BepInEx 5. Tested with BepInEx 5.4.23.6 and Nuclear Option 0.34.6.
 2. Start once. The settings file `BepInEx/config/com.skyraze.notch.cfg` is created, and NOTCH shows its
    [Network Access Notice](#the-network-access-notice).
 
-A server and its players need the **same NOTCH.dll**. NOTCH checks its own file like any other mod.
+A server and its players need the **same NOTCH.dll**. NOTCH checks its own file like any other mod. The one
+exception: a 0.90.1 server accepts players on 0.90.0.
+
+## Updating from 0.90.0
+
+0.90.1 is a small patch: it is built for Nuclear Option 0.35 and fixes one line in the menu. Nothing else changes,
+and the Network Access Notice is the same, so nobody is asked again.
+
+- **A 0.90.1 server accepts players on 0.90.0** as matching. No notice, no refusal, under any policy.
+- **A 0.90.1 player on a 0.90.0 server** is shown a notice to use the server's version under the default policy,
+  and is refused under `RequireMatch`. So update the server first, or both together.
 
 ## Updating from 0.12.0
 
@@ -143,7 +153,7 @@ For each one it records the name, version and a SHA-256 hash of the file. Files 
 or runs another mod's code to do this. It then reports in the BepInEx log and console:
 
 ```
-NOTCH (Nuclear Option Transponder Check Handshake) v0.90.0 — dedicated server, 4 mod(s) known, Client-Mods-NoLoad: 1 mod(s), debug off — policy RequireNotch
+NOTCH (Nuclear Option Transponder Check Handshake) v0.90.1 — dedicated server, 4 mod(s) known, Client-Mods-NoLoad: 1 mod(s), debug off — policy RequireNotch
 Detected SomeHud 1.2.3 — client-only, not loaded on this server. Counted as an allowed client mod.
 Detected FrontlineMap 1.3.1 in Client-Mods-NoLoad — not loaded on this server. Counted as an allowed client mod.
 ```

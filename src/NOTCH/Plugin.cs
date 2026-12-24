@@ -15,6 +15,9 @@ using NuclearOption.ModdingApi;
 using NuclearOption.Networking;
 using UnityEngine;
 
+// NOTCH's own label: a server on this version accepts players from 0.90.0 up.
+[assembly: System.Reflection.AssemblyMetadata("NotchCompatibleFrom", "0.90.0")]
+
 namespace NOTCH
 {
     /// <summary>What to do about a client mod the server does not know at all.</summary>
@@ -26,7 +29,7 @@ namespace NOTCH
         public const string Guid = "com.skyraze.notch";
         public const string Name = "NOTCH";
         public const string FullName = "Nuclear Option Transponder Check Handshake";
-        public const string Version = "0.90.0";
+        public const string Version = "0.90.1";
         public const string BlueprinterGuid = "com.nikkorap.blueprinter";
         public const string NoLoadFolderName = "Client-Mods-NoLoad";
 

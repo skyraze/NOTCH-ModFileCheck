@@ -34,7 +34,7 @@ namespace NOTCH.Panel
         private static readonly string[] SyncLabels = { "Auto", "Sync", "Warn", "Off" };
         private static float confirmUntil;
         private static Texture2D backdrop, rowDark, rowLight, caution;
-        private static GUIStyle text, small, bold, heading, rowA, rowB, button, toolbar, field, good, bad, changed, icon;
+        private static GUIStyle text, small, smallLine, bold, heading, rowA, rowB, button, toolbar, field, good, bad, badLine, changed, icon;
 
         private static readonly string[] Tabs = { "Mods", "Server", "Admins", "Player bans" };
         private static readonly string[] ReqLabels = { "Auto", "On", "Off" };
@@ -126,10 +126,12 @@ namespace NOTCH.Panel
                 rowLight = Solid(new Color(0.18f, 0.20f, 0.23f, 1f));
                 text = new GUIStyle(GUI.skin.label) { richText = false, fontSize = 13, wordWrap = false, clipping = TextClipping.Clip, alignment = TextAnchor.MiddleLeft };
                 small = new GUIStyle(text) { fontSize = 12, wordWrap = true };
+                smallLine = new GUIStyle(small) { wordWrap = false };   // one line, never wraps inside a row
                 bold = new GUIStyle(text) { fontStyle = FontStyle.Bold };
                 heading = new GUIStyle(text) { fontSize = 18, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
                 good = new GUIStyle(small); good.normal.textColor = new Color(0.60f, 0.90f, 0.60f);
                 bad = new GUIStyle(small); bad.normal.textColor = new Color(1f, 0.55f, 0.50f);
+                badLine = new GUIStyle(bad) { wordWrap = false };
                 changed = new GUIStyle(text); changed.normal.textColor = new Color(1f, 0.85f, 0.40f);
                 rowA = new GUIStyle { padding = new RectOffset(8, 8, 3, 3) }; rowA.normal.background = rowDark;
                 rowB = new GUIStyle(rowA); rowB.normal.background = rowLight;
@@ -356,7 +358,7 @@ namespace NOTCH.Panel
             if ((note.Unmatched ?? new string[0]).Length > 0)
             {
                 GUILayout.BeginHorizontal();
-                GUILayout.Label("Not in the catalogue:", small, GUILayout.ExpandWidth(false));
+                GUILayout.Label("Not in the catalogue:", smallLine, GUILayout.ExpandWidth(false));
                 GUILayout.Label(string.Join(", ", note.Unmatched), bold);
                 GUILayout.EndHorizontal();
             }
@@ -368,8 +370,7 @@ namespace NOTCH.Panel
             GUILayout.Label(!validLimit || typed >= 64 ? new GUIContent(caution) : GUIContent.none, icon, GUILayout.Width(22f), GUILayout.Height(20f));   // beside a value that is refused or large
             GUI.SetNextControlName("notch-limit");
             limitText = new string(GUILayout.TextField(limitText, 4, field, GUILayout.Width(60f)).Where(char.IsDigit).ToArray());
-            GUILayout.Label("MB  (1 to 1024" + CatalogueFacts() + ")", small);
-            GUILayout.FlexibleSpace();
+            GUILayout.Label("MB  (1 to 1024" + CatalogueFacts() + ")", smallLine);   // takes the rest of the row
             GUILayout.EndHorizontal();
             if (!validLimit) GUILayout.Label("Enter a whole number from 1 to 1024.", bad);
             else if (typed >= 64) GUILayout.Label("That is a large limit. A file that size would take that much memory to read and could slow or stop the server if one ever arrived.", bad);
@@ -397,7 +398,7 @@ namespace NOTCH.Panel
                 bool edited = syncEdits.TryGetValue(key, out byte choice);
                 if (!edited) choice = s.Choice;
                 GUILayout.BeginHorizontal(n++ % 2 == 0 ? rowB : rowA);
-                GUILayout.Label(s.Name + (s.InCatalogue ? "" : "  · not in NOMNOM"), s.InCatalogue ? (edited ? changed : text) : bad, GUILayout.Width(300f));
+                GUILayout.Label(s.Name + (s.InCatalogue ? "" : "  · not in NOMNOM"), s.InCatalogue ? (edited ? changed : text) : badLine, GUILayout.Width(300f));
                 GUILayout.Label(s.Settings.ToString(), text, GUILayout.Width(70f));
                 GUI.enabled = !s.Locked && choice != 0;
                 if (Confirm("syncreset:" + key, "Reset", 64f)) choice = 0;
@@ -427,7 +428,7 @@ namespace NOTCH.Panel
             GUILayout.Label("changes within", text, GUILayout.ExpandWidth(false));
             GUI.SetNextControlName("notch-seconds");
             secondsText = new string(GUILayout.TextField(secondsText, 2, field, GUILayout.Width(36f)).Where(char.IsDigit).ToArray());
-            GUILayout.Label("seconds  (experimental; 1 to 20, and 5 to 60)", small);
+            GUILayout.Label("seconds  (experimental; 1 to 20, and 5 to 60)", smallLine);
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
             if (!validCount || !validSeconds) GUILayout.Label("Enter 1 to 20 changes and 5 to 60 seconds.", bad);
